@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Disease Data Intelligence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface: #1e293b;
+            --primary: #f43f5e;
+            --text-main: #f8fafc;
+            --text-secondary: #94a3b8;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--surface) 0%, rgba(30,41,59,0.5) 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 3rem;
+            margin: 0 0 1rem 0;
+            background: linear-gradient(to right, #f43f5e, #fb923c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 3rem 2rem;
+        }
+
+        .stats-banner {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            background-color: var(--surface);
+            padding: 1.5rem 2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            min-width: 200px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .dashboard-wrapper {
+            background-color: var(--surface);
+            border-radius: 16px;
+            padding: 1rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.1);
+            position: relative;
+            overflow: hidden;
+            min-height: 800px; /* Fallback height for Tableau */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive Tableau Embed */
+        .tableauPlaceholder {
+            width: 100%;
+            height: 100%;
+            min-height: 800px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .placeholder-text {
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        .placeholder-text h2 {
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-secondary);
+            border-top: 1px solid rgba(255,255,255,0.05);
+            margin-top: 4rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Heart Disease Analytics Explorer</h1>
+        <p class="subtitle">Interactive dashboards to clinical indicators, lifestyle choices, and demographics driving heart disease outcomes.</p>
+    </header>
+
+    <div class="container">
+        <!-- Dynamic Stats Banner generated via Python Data Analysis -->
+        <div class="stats-banner">
+            <div class="stat-box">
+                <div class="stat-value">{{ "{:,}".format(stats.total_records) }}</div>
+                <div class="stat-label">Total Patients Analyzed</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ "{:,}".format(stats.hd_cases) }}</div>
+                <div class="stat-label">Heart Disease Cases</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ "{:,}".format(stats.high_bmi_hd) }}</div>
+                <div class="stat-label">HD Cases with High BMI</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-value">{{ "{:,}".format(stats.smoking_hd) }}</div>
+                <div class="stat-label">HD Cases who Smoke</div>
+            </div>
+        </div>
+
+        <div class="dashboard-wrapper">
+            <!-- Tableau Embed Placeholder -->
+            <div class='tableauPlaceholder' id='viz1773252259213' style='position: relative'>
+                <noscript><a href='#'><img alt='Dashboard 1 ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;He&#47;HeartDiseaseAnalysis_17732520526170&#47;Dashboard1&#47;1_rss.png' style='border: none' /></a></noscript>
+                <object class='tableauViz'  style='display:none;'>
+                    <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                    <param name='embed_code_version' value='3' /> 
+                    <param name='site_root' value='' />
+                    <param name='name' value='HeartDiseaseAnalysis_17732520526170&#47;Dashboard1' />
+                    <param name='tabs' value='no' />
+                    <param name='toolbar' value='yes' />
+                    <param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;He&#47;HeartDiseaseAnalysis_17732520526170&#47;Dashboard1&#47;1.png' /> 
+                    <param name='animate_transition' value='yes' />
+                    <param name='display_static_image' value='yes' />
+                    <param name='display_spinner' value='yes' />
+                    <param name='display_overlay' value='yes' />
+                    <param name='display_count' value='yes' />
+                    <param name='language' value='en-US' />
+                    <param name='filter' value='publish=yes' />
+                    <param name='filter' value='showOnboarding=true' />
+                </object>
+            </div>                
+            <script type='text/javascript'>                    
+                var divElement = document.getElementById('viz1773252259213');                    
+                var vizElement = divElement.getElementsByTagName('object')[0];                    
+                if ( divElement.offsetWidth > 800 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
+                else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='100%';vizElement.style.height=(divElement.offsetWidth*0.75)+'px';} 
+                else { vizElement.style.width='100%';vizElement.style.height='1427px';}                     
+                var scriptElement = document.createElement('script');                    
+                scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';                    
+                vizElement.parentNode.insertBefore(scriptElement, vizElement);                
+            </script>
+            
+            <!-- Paste Tableau Embed Code Below -->
+            
+            <!-- Example format of Tableau embed:
+            <div class='tableauPlaceholder' id='viz...'>
+              <noscript><a href='#'><img alt='Dashboard 1' src='...' style='border: none' /></a></noscript>
+              <object class='tableauViz'  style='display:none;'>
+                  <param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> 
+                  <param name='embed_code_version' value='3' /> 
+                  <param name='site_root' value='' />
+                  <param name='name' value='YourVizName/Dashboard1' />
+                  <param name='tabs' value='no' />
+                  <param name='toolbar' value='yes' />
+              </object>
+            </div>
+            -->
+        </div>
+    </div>
+
+    <footer>
+        <p>Heart Disease Data Intelligence Portfolio Project &bull; Built with Flask & Tableau</p>
+    </footer>
+
+</body>
+</html>
